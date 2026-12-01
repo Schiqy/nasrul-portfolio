@@ -1,5 +1,6 @@
 import {
   Globe2,
+  GraduationCap,
   Layers3,
   Workflow,
 } from "lucide-react";
@@ -50,7 +51,7 @@ export const categories = [
       },
       {
         name: "CSS3",
-        logo: "https://cdn.simpleicons.org/css3/1572B6",
+        logo: "https://cdn.simpleicons.org/css/1572B6",
       },
       {
         name: "Vite",
@@ -92,7 +93,6 @@ export const categories = [
     tech: [
       {
         name: "OpenAI",
-        logo: "https://cdn.simpleicons.org/openai/FFFFFF",
       },
       {
         name: "n8n",
@@ -162,7 +162,82 @@ export const categories = [
       },
       {
         name: "AWS",
-        logo: "https://cdn.simpleicons.org/amazonaws/FF9900",
+      },
+    ],
+  },
+  {
+    id: "coaching",
+    number: "04",
+    label: "AI COACHING",
+    title: "Learn to build with AI, one-to-one.",
+    description:
+      "Hands-on personal coaching where you build real AI agents, automations and websites alongside me, at your own pace, with the tools professionals use today.",
+    icon: GraduationCap,
+    techTitle: "Tools you will learn",
+    techNote: "Tailored to your goals",
+
+    services: [
+      {
+        title: "AI Agent & Automation Coaching",
+        price: 399,
+        priceLabel: "1:1 session · 3 hours",
+        cta: "Book a session",
+        description:
+          "Design and build an AI agent or automation for your own work, using Claude, Codex, Hermes Agent, n8n and Composio.",
+        includes: [
+          "Pre-session call to set your goal",
+          "3 hours of live, hands-on building",
+          "A working agent or workflow you keep",
+          "Recording and step-by-step notes",
+          "7 days of WhatsApp follow-up support",
+        ],
+      },
+      {
+        title: "AI Website Building Coaching",
+        price: 699,
+        priceLabel: "2 sessions · 6 hours",
+        cta: "Book a session",
+        description:
+          "Go from idea to a live website. Learn to plan, build and launch your own site using AI coding tools like Claude Code and Codex.",
+        includes: [
+          "Session 1: plan, design and build",
+          "Session 2: refine, connect a domain, go live",
+          "Your own website, deployed and owned by you",
+          "Recordings, notes and reusable prompts",
+          "14 days of WhatsApp follow-up support",
+        ],
+      },
+      {
+        title: "Team AI Workshops",
+        price: null,
+        cta: "Request a quote",
+        description:
+          "Group sessions that help your team adopt AI agents and automation in their day-to-day work, online or on-site.",
+        includes: [
+          "Built around your team's tools",
+          "Hands-on exercises with real use cases",
+          "Follow-up resources for every attendee",
+        ],
+      },
+    ],
+
+    tech: [
+      {
+        name: "Claude",
+        logo: "https://cdn.simpleicons.org/claude/D97757",
+      },
+      {
+        name: "Codex",
+      },
+      {
+        name: "Hermes Agent",
+      },
+      {
+        name: "n8n",
+        logo: "https://cdn.simpleicons.org/n8n/EA4B71",
+      },
+      {
+        name: "Composio",
       },
     ],
   },

@@ -3,6 +3,7 @@ import { useState } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Services from "./components/Services";
+import Work from "./components/Work";
 import Approach from "./components/Approach";
 import About from "./components/About";
 import Contact from "./components/Contact";
@@ -24,6 +25,7 @@ function App() {
       <main>
         <Hero />
         <Services onRequestService={requestService} />
+        <Work />
         <Approach />
         <About />
         <Contact requestedService={requestedService} />

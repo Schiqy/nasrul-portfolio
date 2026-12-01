@@ -27,7 +27,7 @@ function About() {
   return (
     <section className="about-section section-container" id="about">
       <div className="about-intro">
-        <span className="section-eyebrow">03 / A LITTLE ABOUT ME</span>
+        <span className="section-eyebrow">04 / A LITTLE ABOUT ME</span>
 
         <h2>
           Engineering mindset.

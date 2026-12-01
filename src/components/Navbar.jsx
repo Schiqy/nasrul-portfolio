@@ -18,6 +18,7 @@ function Navbar() {
         {/* Desktop Navigation */}
         <div className={`nav-links ${menuOpen ? "nav-open" : ""}`}>
             <a href="#services" onClick={closeMenu}>Services</a>
+            <a href="#work" onClick={closeMenu}>Work</a>
             <a href="#approach" onClick={closeMenu}>Approach</a>
             <a href="#about" onClick={closeMenu}>About</a>
         </div>

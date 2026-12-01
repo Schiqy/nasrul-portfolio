@@ -153,7 +153,7 @@ function Contact({ requestedService }) {
     >
       <div className="section-heading">
         <span className="section-eyebrow">
-          04 / START A PROJECT
+          05 / START A PROJECT
         </span>
 
         <div className="section-heading-content">

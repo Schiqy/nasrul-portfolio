@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import { categories } from "../data/services";
 
 
@@ -112,11 +112,22 @@ function Services({ onRequestService }) {
 
               <p>{service.description}</p>
 
+              {service.includes && (
+                <ul className="service-includes">
+                  {service.includes.map((item) => (
+                    <li key={item}>
+                      <Check size={13} strokeWidth={2} />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
               <div className="service-offering-footer">
                 {service.price ? (
                   <div className="service-price">
                     <span className="service-price-label">
-                      Starting from
+                      {service.priceLabel ?? "Starting from"}
                     </span>
                     <span className="service-price-value">
                       {formatRM(service.price)}
@@ -138,9 +149,10 @@ function Services({ onRequestService }) {
                   className="service-link"
                   onClick={() => onRequestService(service.title)}
                 >
-                  {service.price
-                    ? "Discuss this service"
-                    : "Request a quote"}
+                  {service.cta ??
+                    (service.price
+                      ? "Discuss this service"
+                      : "Request a quote")}
                   <ArrowUpRight size={16} />
                 </a>
               </div>
@@ -156,11 +168,13 @@ function Services({ onRequestService }) {
                 THE TECHNOLOGY
               </span>
 
-              <h4>Tools behind the solution</h4>
+              <h4>
+                {active.techTitle ?? "Tools behind the solution"}
+              </h4>
             </div>
 
             <span className="service-tech-note">
-              Selected to fit each project
+              {active.techNote ?? "Selected to fit each project"}
             </span>
           </div>
 
@@ -170,11 +184,20 @@ function Services({ onRequestService }) {
                 className="service-tech-item"
                 key={technology.name}
               >
-                <img
-                  src={technology.logo}
-                  alt=""
-                  loading="lazy"
-                />
+                {technology.logo ? (
+                  <img
+                    src={technology.logo}
+                    alt=""
+                    loading="lazy"
+                  />
+                ) : (
+                  <span
+                    className="service-tech-monogram"
+                    aria-hidden="true"
+                  >
+                    {technology.name.charAt(0)}
+                  </span>
+                )}
 
                 <span>{technology.name}</span>
               </div>
@@ -186,8 +209,9 @@ function Services({ onRequestService }) {
       <p className="service-stack-disclaimer">
         Technology choices vary depending on project
         requirements, integrations and scalability needs.
-        Prices are in Malaysian Ringgit (RM) and are starting
-        rates; final pricing depends on scope.
+        Prices are in Malaysian Ringgit (RM). Development
+        prices are starting rates and depend on scope;
+        coaching prices are fixed per package.
       </p>
     </section>
   );

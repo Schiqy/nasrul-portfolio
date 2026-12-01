@@ -42,7 +42,7 @@ function Approach() {
       <div className="section-container">
         <div className="approach-heading">
           <span className="section-eyebrow">
-            02 / HOW I WORK
+            03 / HOW I WORK
           </span>
 
           <h2>
