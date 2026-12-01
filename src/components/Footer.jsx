@@ -1,6 +1,7 @@
-import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 
 import { categories } from "../data/services";
+import { useLang } from "../i18n/LanguageContext";
 import {
   CONTACT_EMAIL,
   emailLink,
@@ -9,127 +10,108 @@ import {
 } from "../config/contact";
 
 const navLinks = [
-  { label: "Services", href: "#services" },
-  { label: "Work", href: "#work" },
-  { label: "Approach", href: "#approach" },
-  { label: "About", href: "#about" },
-  { label: "Start a project", href: "#contact" },
-];
-
-const contactLinks = [
-  {
-    label: "WhatsApp",
-    href: whatsappLink("Hi Nasrul, I'd like to ask about a project."),
-    external: true,
-  },
-  {
-    label: "Telegram",
-    href: telegramLink(),
-    external: true,
-  },
-  {
-    label: CONTACT_EMAIL,
-    href: emailLink("Project enquiry"),
-  },
+  { href: "#services", label: { en: "Services", ms: "Perkhidmatan" } },
+  { href: "#work", label: { en: "Work", ms: "Hasil kerja" } },
+  { href: "#approach", label: { en: "Approach", ms: "Pendekatan" } },
+  { href: "#about", label: { en: "About", ms: "Tentang" } },
+  { href: "#contact", label: { en: "Start a project", ms: "Mulakan projek" } },
 ];
 
 function Footer() {
+  const { t } = useLang();
   const year = new Date().getFullYear();
 
+  const contactLinks = [
+    {
+      label: "WhatsApp",
+      href: whatsappLink(
+        t({
+          en: "Hi Nasrul, I'd like to ask about a project.",
+          ms: "Hai Nasrul, saya ingin bertanya tentang satu projek.",
+        })
+      ),
+      external: true,
+    },
+    { label: "Telegram", href: telegramLink(), external: true },
+    {
+      label: CONTACT_EMAIL,
+      href: emailLink(t({ en: "Project enquiry", ms: "Pertanyaan projek" })),
+    },
+  ];
+
   return (
-    <footer className="site-footer">
-      <div className="footer-container">
-        <div className="footer-top">
-          {/* Brand */}
-          <div className="footer-brand">
-            <a href="#home" className="brand">
-              NH<span>.</span>
-            </a>
+    <footer className="band footer">
+      <div className="frame footer-top">
+        <div className="footer-brand">
+          <a href="#home" className="footer-wordmark">
+            Nasrul Hakimi
+          </a>
+          <p>
+            {t({
+              en: "Websites, AI automation, custom software and AI coaching, from Malaysia.",
+              ms: "Laman web, automasi AI, perisian tersuai dan bimbingan AI, dari Malaysia.",
+            })}
+          </p>
+        </div>
 
-            <p>
-              Websites, AI automation and custom software
-              for businesses ready for what's next.
-            </p>
-
-            <a href="#contact" className="footer-cta">
-              Start a project
-              <ArrowUpRight size={15} />
-            </a>
+        <nav
+          className="footer-columns"
+          aria-label={t({ en: "Footer", ms: "Pengaki" })}
+        >
+          <div className="footer-column">
+            <h3>{t({ en: "Explore", ms: "Teroka" })}</h3>
+            {navLinks.map((link) => (
+              <a href={link.href} key={link.href}>
+                {t(link.label)}
+              </a>
+            ))}
           </div>
 
-          {/* Link columns */}
-          <nav
-            className="footer-columns"
-            aria-label="Footer"
-          >
-            <div className="footer-column">
-              <span className="footer-heading">Explore</span>
-              {navLinks.map((link) => (
-                <a href={link.href} key={link.href}>
-                  {link.label}
-                </a>
-              ))}
-            </div>
+          <div className="footer-column">
+            <h3>{t({ en: "Services", ms: "Perkhidmatan" })}</h3>
+            {categories.map((category) => (
+              <a href="#services" key={category.id}>
+                {t(category.tab)}
+              </a>
+            ))}
+          </div>
 
-            <div className="footer-column">
-              <span className="footer-heading">Services</span>
-              {categories.map((category) => (
-                <a href="#services" key={category.id}>
-                  {toTitleCase(category.label)}
-                </a>
-              ))}
-            </div>
+          <div className="footer-column">
+            <h3>{t({ en: "Contact", ms: "Hubungi" })}</h3>
+            {contactLinks.map((link) => (
+              <a
+                href={link.href}
+                key={link.label}
+                target={link.external ? "_blank" : undefined}
+                rel={link.external ? "noopener noreferrer" : undefined}
+                className="footer-contact"
+              >
+                {link.label}
+              </a>
+            ))}
+            <span className="footer-muted">
+              {t({ en: "Based in Malaysia", ms: "Berpangkalan di Malaysia" })}
+            </span>
+          </div>
+        </nav>
+      </div>
 
-            <div className="footer-column">
-              <span className="footer-heading">Contact</span>
-              {contactLinks.map((link) => (
-                <a
-                  href={link.href}
-                  key={link.label}
-                  target={link.external ? "_blank" : undefined}
-                  rel={
-                    link.external
-                      ? "noopener noreferrer"
-                      : undefined
-                  }
-                  className="footer-contact-link"
-                >
-                  {link.label}
-                </a>
-              ))}
-              <span className="footer-location">
-                Based in Malaysia
-              </span>
-            </div>
-          </nav>
-        </div>
+      <div className="frame footer-bottom">
+        <span>
+          © {year} Nasrul Hakimi.{" "}
+          {t({
+            en: "All rights reserved.",
+            ms: "Hak cipta terpelihara.",
+          })}
+        </span>
 
-        <div className="footer-bottom">
-          <span>
-            © {year} Nasrul Hakimi. All rights reserved.
-          </span>
-
-          <a href="#home" className="footer-top-link">
-            Back to top
-            <ArrowUp size={14} />
-          </a>
-        </div>
+        <a href="#home" className="footer-top-link">
+          {t({ en: "Back to top", ms: "Kembali ke atas" })}
+          <ArrowUp size={14} />
+        </a>
       </div>
     </footer>
   );
-}
-
-// "AI & BUSINESS AUTOMATION" -> "AI & Business Automation"
-function toTitleCase(label) {
-  return label
-    .toLowerCase()
-    .split(" ")
-    .map((word) =>
-      word === "ai"
-        ? "AI"
-        : word.charAt(0).toUpperCase() + word.slice(1)
-    )
-    .join(" ");
 }
 
 export default Footer;

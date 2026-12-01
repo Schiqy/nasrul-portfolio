@@ -1,111 +1,90 @@
 import { ArrowUpRight } from "lucide-react";
 
 import { projects } from "../data/projects";
+import { useLang } from "../i18n/LanguageContext";
 
 function Work() {
-  return (
-    <section
-      className="work-section section-container"
-      id="work"
-    >
-      <div className="section-heading">
-        <span className="section-eyebrow">
-          02 / SELECTED WORK
-        </span>
+  const { t } = useLang();
 
-        <div className="section-heading-content">
+  return (
+    <section className="band" id="work">
+      <div className="frame">
+        <header className="section-head">
           <h2>
-            Real problems.
-            <span> Practical results.</span>
+            {t({
+              en: "Selected work",
+              ms: "Hasil kerja terpilih",
+            })}
           </h2>
 
           <p>
-            A look at how we've helped businesses save time,
-            win more customers and run their operations with
-            less friction.
+            {t({
+              en: "How we've helped businesses save time, win more customers and run with less friction.",
+              ms: "Bagaimana kami membantu perniagaan menjimatkan masa, mendapat lebih ramai pelanggan dan beroperasi dengan lebih lancar.",
+            })}
           </p>
-        </div>
+        </header>
       </div>
 
-      <div className="work-list">
-        {projects.map((project, index) => {
+      <div className="frame work-list">
+        {projects.map((project) => {
           const Icon = project.icon;
 
           return (
-            <article className="work-card" key={project.id}>
-              {/* Visual */}
-              <div className="work-visual">
+            <article className="case" key={project.id}>
+              <div className="case-visual">
                 {project.image ? (
                   <img
                     src={project.image}
-                    alt={`${project.title} screenshot`}
+                    alt={t(project.title)}
                     loading="lazy"
                   />
                 ) : (
-                  <div
-                    className="work-visual-placeholder"
-                    aria-hidden="true"
-                  >
-                    <span className="work-visual-index">
-                      {String(index + 1).padStart(2, "0")}
+                  Icon && (
+                    <span className="case-icon" aria-hidden="true">
+                      <Icon size={28} strokeWidth={1.4} />
                     </span>
-                    {Icon && (
-                      <span className="work-visual-icon">
-                        <Icon size={30} strokeWidth={1.4} />
-                      </span>
-                    )}
-                    <span className="work-visual-category">
-                      {project.category}
-                    </span>
-                  </div>
+                  )
                 )}
 
                 {project.example && (
-                  <span className="work-example-badge">
-                    Example
+                  <span className="example-badge">
+                    {t({ en: "Example", ms: "Contoh" })}
                   </span>
                 )}
               </div>
 
-              {/* Content */}
-              <div className="work-content">
-                <span className="service-label">
-                  {project.category.toUpperCase()}
-                </span>
+              <div className="case-body">
+                <p className="case-meta">
+                  {t(project.category)}
+                  <span aria-hidden="true">/</span>
+                  {t(project.client)}
+                </p>
 
-                <h3>{project.title}</h3>
-                <p className="work-client">{project.client}</p>
+                <h3>{t(project.title)}</h3>
 
-                <div className="work-story">
+                <dl className="case-story">
                   <div>
-                    <span className="work-story-label">
-                      Challenge
-                    </span>
-                    <p>{project.challenge}</p>
+                    <dt>{t({ en: "Challenge", ms: "Cabaran" })}</dt>
+                    <dd>{t(project.challenge)}</dd>
                   </div>
-
                   <div>
-                    <span className="work-story-label">
-                      Solution
-                    </span>
-                    <p>{project.solution}</p>
+                    <dt>{t({ en: "Solution", ms: "Penyelesaian" })}</dt>
+                    <dd>{t(project.solution)}</dd>
                   </div>
-                </div>
+                </dl>
 
-                <div className="work-results">
+                <ul className="case-results">
                   {project.results.map((result) => (
-                    <div
-                      className="work-result"
-                      key={result.label}
-                    >
+                    <li key={result.label.en}>
                       <strong>{result.value}</strong>
-                      <span>{result.label}</span>
-                    </div>
+                      <span>{t(result.label)}</span>
+                    </li>
                   ))}
-                </div>
+                </ul>
 
-                <div className="work-footer">
-                  <ul className="work-tech">
+                <div className="case-foot">
+                  <ul className="tags">
                     {project.tech.map((tool) => (
                       <li key={tool}>{tool}</li>
                     ))}
@@ -114,12 +93,12 @@ function Work() {
                   {project.link && (
                     <a
                       href={project.link}
-                      className="service-link"
+                      className="text-link"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      View project
-                      <ArrowUpRight size={16} />
+                      {t({ en: "View project", ms: "Lihat projek" })}
+                      <ArrowUpRight size={15} />
                     </a>
                   )}
                 </div>
@@ -127,15 +106,6 @@ function Work() {
             </article>
           );
         })}
-      </div>
-
-      <div className="work-cta">
-        <p>Have a similar challenge in your business?</p>
-
-        <a href="#contact" className="button-primary">
-          Start a project
-          <ArrowUpRight size={16} />
-        </a>
       </div>
     </section>
   );

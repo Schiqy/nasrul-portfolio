@@ -1,107 +1,107 @@
-import { ArrowUpRight, Code2, Cloud, Database, BrainCircuit } from "lucide-react";
+import {
+  ArrowUpRight,
+  BrainCircuit,
+  Cloud,
+  Code2,
+  Database,
+} from "lucide-react";
+
+import { useLang } from "../i18n/LanguageContext";
 
 const focusAreas = [
   {
     icon: Code2,
-    title: "Software Engineering",
-    description: "Application development, programming and system design.",
+    title: { en: "Software engineering", ms: "Kejuruteraan perisian" },
+    description: {
+      en: "Application development, programming and system design.",
+      ms: "Pembangunan aplikasi, pengaturcaraan dan reka bentuk sistem.",
+    },
   },
   {
     icon: BrainCircuit,
-    title: "AI & Automation",
-    description: "AI-powered workflows, agents and intelligent integrations.",
+    title: { en: "AI and automation", ms: "AI dan automasi" },
+    description: {
+      en: "AI-powered workflows, agents and integrations.",
+      ms: "Aliran kerja berkuasa AI, ejen dan integrasi.",
+    },
   },
   {
     icon: Cloud,
-    title: "Cloud & Integration",
-    description: "Cloud services, APIs and connected applications.",
+    title: { en: "Cloud and integration", ms: "Awan dan integrasi" },
+    description: {
+      en: "Cloud services, APIs and connected applications.",
+      ms: "Perkhidmatan awan, API dan aplikasi bersambung.",
+    },
   },
   {
     icon: Database,
-    title: "Data & Systems",
-    description: "Data processing, databases and information workflows.",
+    title: { en: "Data and systems", ms: "Data dan sistem" },
+    description: {
+      en: "Data processing, databases and information workflows.",
+      ms: "Pemprosesan data, pangkalan data dan aliran maklumat.",
+    },
   },
 ];
 
 function About() {
+  const { t } = useLang();
+
   return (
-    <section className="about-section section-container" id="about">
-      <div className="about-intro">
-        <span className="section-eyebrow">04 / A LITTLE ABOUT ME</span>
-
-        <h2>
-          Engineering mindset.
-          <span> Curiosity for what's next.</span>
-        </h2>
-      </div>
-
-      <div className="about-content">
-        <div className="about-profile">
-          <div className="profile-monogram">
-            NH<span>.</span>
-          </div>
-
-          <div className="profile-caption">
-            <span>SOFTWARE ENGINEER</span>
-            <span>AI AUTOMATION ENTHUSIAST</span>
-          </div>
+    <section className="band" id="about">
+      <div className="frame about">
+        <div className="about-portrait" aria-hidden="true">
+          <span>NH</span>
         </div>
 
         <div className="about-text">
-          <h3>
-            Hello, I'm Nasrul Hakimi.
-          </h3>
+          <h2>
+            {t({
+              en: "Hello, I'm Nasrul Hakimi.",
+              ms: "Hai, saya Nasrul Hakimi.",
+            })}
+          </h2>
 
           <p>
-            I'm a software engineer with an interest in
-            building practical technology that solves
-            real-world problems.
+            {t({
+              en: "I'm a software engineer who likes building practical technology that solves real problems.",
+              ms: "Saya seorang jurutera perisian yang gemar membina teknologi praktikal untuk menyelesaikan masalah sebenar.",
+            })}
           </p>
 
           <p>
-            My engineering experience has exposed me to
-            application development, cloud technologies,
-            APIs and data platforms. I'm now applying that
-            foundation to AI automation and business
-            software solutions.
+            {t({
+              en: "My engineering work has covered application development, cloud technologies, APIs and data platforms. I now use that foundation to build AI automation and business software.",
+              ms: "Pengalaman kejuruteraan saya merangkumi pembangunan aplikasi, teknologi awan, API dan platform data. Kini saya menggunakan asas itu untuk membina automasi AI dan perisian perniagaan.",
+            })}
           </p>
 
           <p>
-            I believe good technology should be useful,
-            reliable and thoughtfully designed. My goal is
-            to build systems that make everyday business
-            operations simpler and more efficient.
+            {t({
+              en: "Good technology should be useful, reliable and thoughtfully made. My goal is to make everyday business work simpler.",
+              ms: "Teknologi yang baik perlu berguna, boleh dipercayai dan dibina dengan teliti. Matlamat saya adalah untuk memudahkan kerja harian perniagaan.",
+            })}
           </p>
 
-          <a href="#contact" className="about-link">
-            Let's connect
-            <ArrowUpRight size={16} />
+          <a href="#contact" className="text-link">
+            {t({ en: "Get in touch", ms: "Hubungi saya" })}
+            <ArrowUpRight size={15} />
           </a>
         </div>
       </div>
 
-      <div className="focus-area-heading">
-        <span className="section-eyebrow">
-          AREAS OF INTEREST
-        </span>
-        <p>
-          The technologies and disciplines shaping my work.
-        </p>
-      </div>
-
-      <div className="focus-grid">
+      <ul className="frame focus-grid">
         {focusAreas.map((area) => {
           const Icon = area.icon;
 
           return (
-            <div className="focus-card" key={area.title}>
-              <Icon size={21} strokeWidth={1.5} />
-              <h4>{area.title}</h4>
-              <p>{area.description}</p>
-            </div>
+            <li className="focus" key={area.title.en}>
+              <Icon size={20} strokeWidth={1.6} />
+              <h3>{t(area.title)}</h3>
+              <p>{t(area.description)}</p>
+            </li>
           );
         })}
-      </div>
+      </ul>
     </section>
   );
 }

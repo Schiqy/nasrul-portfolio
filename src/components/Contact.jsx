@@ -1,5 +1,6 @@
 import { useState } from "react";
 import {
+  ArrowRight,
   ArrowUpRight,
   CheckCircle2,
   Loader2,
@@ -7,6 +8,7 @@ import {
 } from "lucide-react";
 
 import { categories } from "../data/services";
+import { useLang } from "../i18n/LanguageContext";
 import {
   WEB3FORMS_ACCESS_KEY,
   emailLink,
@@ -14,24 +16,30 @@ import {
   whatsappLink,
 } from "../config/contact";
 
-const NOT_SURE = "Not sure yet";
+// Option values stay in English so every enquiry email reads the
+// same, whichever language the visitor used.
+const NOT_SURE = { en: "Not sure yet", ms: "Belum pasti" };
 
 const budgets = [
-  "Below RM 2,000",
-  "RM 2,000 – RM 5,000",
-  "RM 5,000 – RM 10,000",
-  "Above RM 10,000",
-  "Not sure yet",
+  { en: "Below RM 2,000", ms: "Bawah RM 2,000" },
+  { en: "RM 2,000 – RM 5,000", ms: "RM 2,000 – RM 5,000" },
+  { en: "RM 5,000 – RM 10,000", ms: "RM 5,000 – RM 10,000" },
+  { en: "Above RM 10,000", ms: "Melebihi RM 10,000" },
+  NOT_SURE,
 ];
 
 const timelines = [
-  "As soon as possible",
-  "Within 1 month",
-  "1 – 3 months",
-  "Flexible",
+  { en: "As soon as possible", ms: "Secepat mungkin" },
+  { en: "Within 1 month", ms: "Dalam 1 bulan" },
+  { en: "1 – 3 months", ms: "1 – 3 bulan" },
+  { en: "Flexible", ms: "Fleksibel" },
 ];
 
-const contactMethods = ["WhatsApp", "Telegram", "Email"];
+const contactMethods = [
+  { en: "WhatsApp", ms: "WhatsApp" },
+  { en: "Telegram", ms: "Telegram" },
+  { en: "Email", ms: "E-mel" },
+];
 
 const emptyForm = {
   name: "",
@@ -46,35 +54,13 @@ const emptyForm = {
   preferredContact: "WhatsApp",
 };
 
-const quickContacts = [
-  {
-    name: "WhatsApp",
-    note: "Usually the fastest reply",
-    href: whatsappLink(
-      "Hi Nasrul, I'm interested in a project but not sure which service fits. Can we chat?"
-    ),
-    logo: "https://cdn.simpleicons.org/whatsapp/25D366",
-  },
-  {
-    name: "Telegram",
-    note: "Message us directly",
-    href: telegramLink(),
-    logo: "https://cdn.simpleicons.org/telegram/26A5E4",
-  },
-  {
-    name: "Email",
-    note: "For detailed enquiries",
-    href: emailLink("Project enquiry"),
-    icon: Mail,
-  },
-];
-
 function Contact({ requestedService }) {
+  const { lang, t } = useLang();
   const [form, setForm] = useState(emptyForm);
   const [status, setStatus] = useState("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
-  // When a service card's button is clicked, pre-select it.
+  // When a service's button is clicked, pre-select it.
   const [lastRequest, setLastRequest] = useState(requestedService);
   if (requestedService !== lastRequest) {
     setLastRequest(requestedService);
@@ -85,6 +71,42 @@ function Contact({ requestedService }) {
       }));
     }
   }
+
+  const quickContacts = [
+    {
+      name: "WhatsApp",
+      note: t({
+        en: "Usually the fastest reply",
+        ms: "Biasanya balasan paling pantas",
+      }),
+      href: whatsappLink(
+        t({
+          en: "Hi Nasrul, I'm interested in a project but not sure which service fits. Can we chat?",
+          ms: "Hai Nasrul, saya berminat dengan satu projek tetapi belum pasti perkhidmatan mana yang sesuai. Boleh kita berbual?",
+        })
+      ),
+      logo: "https://cdn.simpleicons.org/whatsapp/25D366",
+      external: true,
+    },
+    {
+      name: "Telegram",
+      note: t({ en: "Message us directly", ms: "Mesej terus kepada kami" }),
+      href: telegramLink(),
+      logo: "https://cdn.simpleicons.org/telegram/26A5E4",
+      external: true,
+    },
+    {
+      name: t({ en: "Email", ms: "E-mel" }),
+      note: t({
+        en: "For detailed enquiries",
+        ms: "Untuk pertanyaan terperinci",
+      }),
+      href: emailLink(
+        t({ en: "Project enquiry", ms: "Pertanyaan projek" })
+      ),
+      icon: Mail,
+    },
+  ];
 
   const updateField = (event) => {
     const { name, value } = event.target;
@@ -124,6 +146,7 @@ function Contact({ requestedService }) {
             "Project details": form.details,
             "Existing website / links": form.links || "-",
             "Preferred contact": form.preferredContact,
+            "Site language": lang === "ms" ? "Bahasa Melayu" : "English",
           }),
         }
       );
@@ -131,79 +154,77 @@ function Contact({ requestedService }) {
       const result = await response.json();
 
       if (!response.ok || !result.success) {
-        throw new Error(
-          result.message || "Something went wrong."
-        );
+        throw new Error(result.message || "");
       }
 
       setStatus("success");
       setForm(emptyForm);
     } catch (error) {
       setStatus("error");
-      setErrorMessage(
-        error.message || "Something went wrong."
-      );
+      setErrorMessage(error.message);
     }
   };
 
   return (
-    <section
-      className="contact-section section-container"
-      id="contact"
-    >
-      <div className="section-heading">
-        <span className="section-eyebrow">
-          05 / START A PROJECT
-        </span>
-
-        <div className="section-heading-content">
+    <section className="band" id="contact">
+      <div className="frame">
+        <header className="section-head">
           <h2>
-            Tell us what you need.
-            <span> We'll take it from there.</span>
+            {t({
+              en: "Tell us what you need",
+              ms: "Beritahu kami apa yang anda perlukan",
+            })}
           </h2>
 
           <p>
-            Share a few details about your project and we'll
-            get back to you within 1 business day with next
-            steps and a recommendation.
+            {t({
+              en: "Share a few details about your project. We'll reply within 1 business day with next steps and a recommendation.",
+              ms: "Kongsi sedikit butiran tentang projek anda. Kami akan membalas dalam 1 hari bekerja dengan langkah seterusnya dan cadangan.",
+            })}
           </p>
-        </div>
+        </header>
       </div>
 
-      <div className="contact-layout">
+      <div className="frame contact">
         {/* Enquiry form */}
-        <div className="contact-form-card">
+        <div className="contact-form-wrap">
           {status === "success" ? (
-            <div className="contact-success" role="status">
-              <CheckCircle2 size={36} strokeWidth={1.5} />
+            <div className="form-success" role="status">
+              <CheckCircle2 size={32} strokeWidth={1.5} />
 
-              <h3>Thanks, your enquiry is in.</h3>
+              <h3>
+                {t({
+                  en: "Enquiry sent",
+                  ms: "Pertanyaan dihantar",
+                })}
+              </h3>
 
               <p>
-                We'll review your project and reach out within
-                1 business day via your preferred contact
-                method.
+                {t({
+                  en: "Thanks. We'll review your project and get back to you within 1 business day through your preferred contact method.",
+                  ms: "Terima kasih. Kami akan meneliti projek anda dan menghubungi anda dalam 1 hari bekerja melalui kaedah pilihan anda.",
+                })}
               </p>
 
               <button
                 type="button"
-                className="button-secondary"
+                className="button button-ghost"
                 onClick={() => setStatus("idle")}
               >
-                Send another enquiry
+                {t({
+                  en: "Send another enquiry",
+                  ms: "Hantar pertanyaan lain",
+                })}
               </button>
             </div>
           ) : (
-            <form
-              className="contact-form"
-              onSubmit={handleSubmit}
-            >
+            <form className="form" onSubmit={handleSubmit}>
               <fieldset className="form-group">
-                <legend>About you</legend>
+                <legend>{t({ en: "About you", ms: "Tentang anda" })}</legend>
 
                 <div className="form-row">
-                  <label className="form-field">
-                    <span>Full name *</span>
+                  <label className="field">
+                    <span>{t({ en: "Full name", ms: "Nama penuh" })}</span>
                     <input
                       name="name"
                       type="text"
@@ -214,8 +235,8 @@ function Contact({ requestedService }) {
                     />
                   </label>
 
-                  <label className="form-field">
-                    <span>Email *</span>
+                  <label className="field">
+                    <span>{t({ en: "Email", ms: "E-mel" })}</span>
                     <input
                       name="email"
                       type="email"
@@ -228,21 +249,29 @@ function Contact({ requestedService }) {
                 </div>
 
                 <div className="form-row">
-                  <label className="form-field">
-                    <span>WhatsApp / phone *</span>
+                  <label className="field">
+                    <span>
+                      {t({
+                        en: "WhatsApp or phone",
+                        ms: "WhatsApp atau telefon",
+                      })}
+                    </span>
                     <input
                       name="phone"
                       type="tel"
                       autoComplete="tel"
-                      placeholder="e.g. 012-345 6789"
+                      placeholder="012-345 6789"
                       required
                       value={form.phone}
                       onChange={updateField}
                     />
                   </label>
 
-                  <label className="form-field">
-                    <span>Company (optional)</span>
+                  <label className="field">
+                    <span>
+                      {t({ en: "Company", ms: "Syarikat" })}
+                      <em>{t({ en: "Optional", ms: "Pilihan" })}</em>
+                    </span>
                     <input
                       name="company"
                       type="text"
@@ -255,10 +284,12 @@ function Contact({ requestedService }) {
               </fieldset>
 
               <fieldset className="form-group">
-                <legend>Your project</legend>
+                <legend>
+                  {t({ en: "Your project", ms: "Projek anda" })}
+                </legend>
 
-                <label className="form-field">
-                  <span>Service *</span>
+                <label className="field">
+                  <span>{t({ en: "Service", ms: "Perkhidmatan" })}</span>
                   <select
                     name="service"
                     required
@@ -266,34 +297,35 @@ function Contact({ requestedService }) {
                     onChange={updateField}
                   >
                     <option value="" disabled>
-                      Select a service
+                      {t({
+                        en: "Choose a service",
+                        ms: "Pilih perkhidmatan",
+                      })}
                     </option>
 
                     {categories.map((category) => (
                       <optgroup
-                        label={category.label}
+                        label={t(category.tab)}
                         key={category.id}
                       >
                         {category.services.map((service) => (
                           <option
-                            value={service.title}
-                            key={service.title}
+                            value={service.title.en}
+                            key={service.title.en}
                           >
-                            {service.title}
+                            {t(service.title)}
                           </option>
                         ))}
                       </optgroup>
                     ))}
 
-                    <option value={NOT_SURE}>
-                      {NOT_SURE}
-                    </option>
+                    <option value={NOT_SURE.en}>{t(NOT_SURE)}</option>
                   </select>
                 </label>
 
                 <div className="form-row">
-                  <label className="form-field">
-                    <span>Budget *</span>
+                  <label className="field">
+                    <span>{t({ en: "Budget", ms: "Bajet" })}</span>
                     <select
                       name="budget"
                       required
@@ -301,18 +333,18 @@ function Contact({ requestedService }) {
                       onChange={updateField}
                     >
                       <option value="" disabled>
-                        Select a range
+                        {t({ en: "Choose a range", ms: "Pilih julat" })}
                       </option>
                       {budgets.map((budget) => (
-                        <option value={budget} key={budget}>
-                          {budget}
+                        <option value={budget.en} key={budget.en}>
+                          {t(budget)}
                         </option>
                       ))}
                     </select>
                   </label>
 
-                  <label className="form-field">
-                    <span>Timeline *</span>
+                  <label className="field">
+                    <span>{t({ en: "Timeline", ms: "Tempoh masa" })}</span>
                     <select
                       name="timeline"
                       required
@@ -320,31 +352,48 @@ function Contact({ requestedService }) {
                       onChange={updateField}
                     >
                       <option value="" disabled>
-                        Select a timeline
+                        {t({
+                          en: "Choose a timeline",
+                          ms: "Pilih tempoh",
+                        })}
                       </option>
                       {timelines.map((timeline) => (
-                        <option value={timeline} key={timeline}>
-                          {timeline}
+                        <option value={timeline.en} key={timeline.en}>
+                          {t(timeline)}
                         </option>
                       ))}
                     </select>
                   </label>
                 </div>
 
-                <label className="form-field">
-                  <span>Project details *</span>
+                <label className="field">
+                  <span>
+                    {t({
+                      en: "Project details",
+                      ms: "Butiran projek",
+                    })}
+                  </span>
                   <textarea
                     name="details"
                     rows={5}
                     required
-                    placeholder="What are you looking to build, who is it for and what should it achieve?"
+                    placeholder={t({
+                      en: "What do you want to build, who is it for and what should it achieve?",
+                      ms: "Apa yang anda mahu bina, untuk siapa, dan apa yang perlu dicapai?",
+                    })}
                     value={form.details}
                     onChange={updateField}
                   />
                 </label>
 
-                <label className="form-field">
-                  <span>Existing website or links (optional)</span>
+                <label className="field">
+                  <span>
+                    {t({
+                      en: "Existing website or links",
+                      ms: "Laman web sedia ada atau pautan",
+                    })}
+                    <em>{t({ en: "Optional", ms: "Pilihan" })}</em>
+                  </span>
                   <input
                     name="links"
                     type="text"
@@ -356,21 +405,24 @@ function Contact({ requestedService }) {
               </fieldset>
 
               <fieldset className="form-group">
-                <legend>Preferred contact method</legend>
+                <legend>
+                  {t({
+                    en: "How should we contact you?",
+                    ms: "Bagaimana kami patut menghubungi anda?",
+                  })}
+                </legend>
 
-                <div className="form-chips">
+                <div className="chips">
                   {contactMethods.map((method) => (
-                    <label className="form-chip" key={method}>
+                    <label className="chip" key={method.en}>
                       <input
                         type="radio"
                         name="preferredContact"
-                        value={method}
-                        checked={
-                          form.preferredContact === method
-                        }
+                        value={method.en}
+                        checked={form.preferredContact === method.en}
                         onChange={updateField}
                       />
-                      <span>{method}</span>
+                      <span>{t(method)}</span>
                     </label>
                   ))}
                 </div>
@@ -380,7 +432,7 @@ function Contact({ requestedService }) {
               <input
                 type="checkbox"
                 name="botcheck"
-                className="form-honeypot"
+                className="honeypot"
                 tabIndex={-1}
                 autoComplete="off"
                 aria-hidden="true"
@@ -388,28 +440,34 @@ function Contact({ requestedService }) {
 
               {status === "error" && (
                 <p className="form-error" role="alert">
-                  {errorMessage} Please try again, or reach us
-                  on WhatsApp instead.
+                  {t({
+                    en: "Your enquiry couldn't be sent.",
+                    ms: "Pertanyaan anda tidak dapat dihantar.",
+                  })}{" "}
+                  {errorMessage && `(${errorMessage}) `}
+                  {t({
+                    en: "Check your connection and try again, or message us on WhatsApp.",
+                    ms: "Semak sambungan anda dan cuba lagi, atau mesej kami di WhatsApp.",
+                  })}
                 </p>
               )}
 
               <button
                 type="submit"
-                className="button-primary contact-submit"
+                className="button button-primary form-submit"
                 disabled={status === "submitting"}
               >
                 {status === "submitting" ? (
                   <>
-                    Sending
-                    <Loader2
-                      size={16}
-                      className="spin"
-                    />
+                    {t({ en: "Sending", ms: "Menghantar" })}
+                    <Loader2 size={16} className="spin" />
                   </>
                 ) : (
                   <>
-                    Send enquiry
-                    <ArrowUpRight size={16} />
+                    {t({ en: "Send enquiry", ms: "Hantar pertanyaan" })}
+                    <span className="button-icon" aria-hidden="true">
+                      <ArrowRight size={15} strokeWidth={2} />
+                    </span>
                   </>
                 )}
               </button>
@@ -418,51 +476,54 @@ function Contact({ requestedService }) {
         </div>
 
         {/* Direct contact options */}
-        <aside className="contact-aside">
-          <span className="service-label">
-            NOT SURE WHERE TO START?
-          </span>
-
-          <h3>Just talk to us.</h3>
+        <aside className="contact-direct">
+          <h3>
+            {t({
+              en: "Not sure where to start?",
+              ms: "Belum pasti dari mana nak mula?",
+            })}
+          </h3>
 
           <p>
-            If you're still figuring out what you need, send
-            us a message. We'll help you work out the right
-            solution, no commitment required.
+            {t({
+              en: "Send a message and we'll help you work out the right solution. No commitment needed.",
+              ms: "Hantar mesej dan kami akan bantu anda mencari penyelesaian yang sesuai. Tiada sebarang komitmen.",
+            })}
           </p>
 
-          <div className="contact-quick-list">
+          <ul className="direct-list">
             {quickContacts.map((contact) => {
               const Icon = contact.icon;
 
               return (
-                <a
-                  className="contact-quick-item"
-                  href={contact.href}
-                  target={
-                    contact.icon ? undefined : "_blank"
-                  }
-                  rel="noopener noreferrer"
-                  key={contact.name}
-                >
-                  <span className="contact-quick-icon">
-                    {Icon ? (
-                      <Icon size={18} strokeWidth={1.6} />
-                    ) : (
-                      <img src={contact.logo} alt="" />
-                    )}
-                  </span>
+                <li key={contact.href}>
+                  <a
+                    className="direct-link"
+                    href={contact.href}
+                    target={contact.external ? "_blank" : undefined}
+                    rel={
+                      contact.external ? "noopener noreferrer" : undefined
+                    }
+                  >
+                    <span className="direct-icon">
+                      {Icon ? (
+                        <Icon size={18} strokeWidth={1.7} />
+                      ) : (
+                        <img src={contact.logo} alt="" />
+                      )}
+                    </span>
 
-                  <span className="contact-quick-text">
-                    <strong>{contact.name}</strong>
-                    <span>{contact.note}</span>
-                  </span>
+                    <span className="direct-text">
+                      <strong>{contact.name}</strong>
+                      <span>{contact.note}</span>
+                    </span>
 
-                  <ArrowUpRight size={16} />
-                </a>
+                    <ArrowUpRight size={16} />
+                  </a>
+                </li>
               );
             })}
-          </div>
+          </ul>
         </aside>
       </div>
     </section>

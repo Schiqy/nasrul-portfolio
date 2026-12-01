@@ -1,218 +1,193 @@
-
 import { useState } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
-import { categories } from "../data/services";
 
+import { categories } from "../data/services";
+import { useLang } from "../i18n/LanguageContext";
 
 const formatRM = (amount) =>
   `RM ${amount.toLocaleString("en-MY")}`;
 
 function Services({ onRequestService }) {
   const [activeId, setActiveId] = useState("web");
+  const { t } = useLang();
 
   const active = categories.find(
     (category) => category.id === activeId
   );
 
-  const ActiveIcon = active.icon;
-
   return (
-    <section
-      className="services-section section-container"
-      id="services"
-    >
-      <div className="section-heading">
-        <span className="section-eyebrow">
-          01 / WHAT WE DO
-        </span>
-
-        <div className="section-heading-content">
+    <section className="band" id="services">
+      <div className="frame">
+        <header className="section-head">
           <h2>
-            Digital solutions.
-            <span> Built for what is next.</span>
+            {t({
+              en: "What I can build for you",
+              ms: "Apa yang boleh saya bina untuk anda",
+            })}
           </h2>
 
           <p>
-            From your first website to intelligent automation
-            and custom software, we help turn business
-            challenges into practical technology.
+            {t({
+              en: "Clear starting prices for common projects, custom quotes for the rest, and 1:1 coaching if you'd rather build it yourself.",
+              ms: "Harga permulaan yang jelas untuk projek biasa, sebut harga khas untuk yang lain, dan bimbingan 1:1 jika anda mahu membinanya sendiri.",
+            })}
           </p>
+        </header>
+
+        {/* Category switcher */}
+        <div
+          className="segmented"
+          role="tablist"
+          aria-label={t({
+            en: "Service categories",
+            ms: "Kategori perkhidmatan",
+          })}
+        >
+          {categories.map((category) => {
+            const Icon = category.icon;
+            const selected = activeId === category.id;
+
+            return (
+              <button
+                className={`segmented-option ${
+                  selected ? "is-active" : ""
+                }`}
+                type="button"
+                role="tab"
+                id={`service-tab-${category.id}`}
+                aria-selected={selected}
+                aria-controls="service-panel"
+                key={category.id}
+                onClick={() => setActiveId(category.id)}
+              >
+                <Icon size={16} strokeWidth={1.8} />
+                <span>{t(category.tab)}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {/* Service category switcher */}
+      {/* Active category */}
       <div
-        className="services-switcher"
-        role="tablist"
-        aria-label="Service categories"
-      >
-        {categories.map((category) => {
-          const Icon = category.icon;
-          const selected = activeId === category.id;
-
-          return (
-            <button
-              className={`service-tab ${
-                selected ? "active" : ""
-              }`}
-              type="button"
-              role="tab"
-              id={`service-tab-${category.id}`}
-              aria-selected={selected}
-              aria-controls="service-category-panel"
-              key={category.id}
-              onClick={() => setActiveId(category.id)}
-            >
-              <Icon size={17} strokeWidth={1.7} />
-              <span>{category.label}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Active service category */}
-      <div
-        className="service-category-panel"
-        id="service-category-panel"
+        className="frame service-panel"
+        id="service-panel"
         role="tabpanel"
         aria-labelledby={`service-tab-${active.id}`}
         key={active.id}
       >
-        <div className="service-category-intro">
-          <div className="service-category-copy">
-            <span className="service-label">
-              {active.number} / {active.label}
-            </span>
-
-            <h3>{active.title}</h3>
-
-            <p>{active.description}</p>
-          </div>
-
-          <div
-            className="service-category-icon"
-            aria-hidden="true"
-          >
-            <ActiveIcon size={30} strokeWidth={1.4} />
-          </div>
+        <div className="service-intro">
+          <h3>{t(active.title)}</h3>
+          <p>{t(active.description)}</p>
         </div>
 
-        {/* Individual services */}
-        <div className="service-offerings">
-          {active.services.map((service, index) => (
-            <article
-              className="service-offering-card"
-              key={service.title}
-            >
-              <span className="service-offering-number">
-                {String(index + 1).padStart(2, "0")}
-              </span>
+        <div className="service-grid">
+          {active.services.map((service) => (
+            <article className="service" key={service.title.en}>
+              <h4>{t(service.title)}</h4>
 
-              <h4>{service.title}</h4>
-
-              <p>{service.description}</p>
+              <p className="service-description">
+                {t(service.description)}
+              </p>
 
               {service.includes && (
                 <ul className="service-includes">
                   {service.includes.map((item) => (
-                    <li key={item}>
-                      <Check size={13} strokeWidth={2} />
-                      <span>{item}</span>
+                    <li key={item.en}>
+                      <Check size={14} strokeWidth={2.2} />
+                      <span>{t(item)}</span>
                     </li>
                   ))}
                 </ul>
               )}
 
-              <div className="service-offering-footer">
+              <div className="service-foot">
                 {service.price ? (
-                  <div className="service-price">
-                    <span className="service-price-label">
-                      {service.priceLabel ?? "Starting from"}
+                  <p className="price">
+                    <span className="price-label">
+                      {service.priceLabel
+                        ? t(service.priceLabel)
+                        : t({ en: "Starting from", ms: "Bermula dari" })}
                     </span>
-                    <span className="service-price-value">
+                    <span className="price-value">
                       {formatRM(service.price)}
                     </span>
-                  </div>
+                  </p>
                 ) : (
-                  <div className="service-price service-price-quote">
-                    <span className="service-price-label">
-                      Tailored pricing
+                  <p className="price is-quote">
+                    <span className="price-label">
+                      {t({
+                        en: "Tailored pricing",
+                        ms: "Harga disesuaikan",
+                      })}
                     </span>
-                    <span className="service-price-value">
-                      Quoted per project
+                    <span className="price-value">
+                      {t({
+                        en: "Quoted per project",
+                        ms: "Sebut harga ikut projek",
+                      })}
                     </span>
-                  </div>
+                  </p>
                 )}
 
                 <a
                   href="#contact"
-                  className="service-link"
-                  onClick={() => onRequestService(service.title)}
+                  className="text-link"
+                  onClick={() => onRequestService(service.title.en)}
                 >
-                  {service.cta ??
-                    (service.price
-                      ? "Discuss this service"
-                      : "Request a quote")}
-                  <ArrowUpRight size={16} />
+                  {service.cta
+                    ? t(service.cta)
+                    : service.price
+                    ? t({
+                        en: "Discuss this service",
+                        ms: "Bincang perkhidmatan ini",
+                      })
+                    : t({
+                        en: "Request a quote",
+                        ms: "Minta sebut harga",
+                      })}
+                  <ArrowUpRight size={15} />
                 </a>
               </div>
             </article>
           ))}
         </div>
 
-        {/* Technology stack */}
-        <div className="service-tech-stack">
-          <div className="service-tech-heading">
-            <div>
-              <span className="service-label">
-                THE TECHNOLOGY
-              </span>
+        <div className="service-tools">
+          <p>
+            {active.techTitle
+              ? t(active.techTitle)
+              : t({
+                  en: "Tools we build with",
+                  ms: "Alatan yang kami gunakan",
+                })}
+          </p>
 
-              <h4>
-                {active.techTitle ?? "Tools behind the solution"}
-              </h4>
-            </div>
-
-            <span className="service-tech-note">
-              {active.techNote ?? "Selected to fit each project"}
-            </span>
-          </div>
-
-          <div className="service-tech-list">
+          <ul>
             {active.tech.map((technology) => (
-              <div
-                className="service-tech-item"
-                key={technology.name}
-              >
+              <li key={technology.name}>
                 {technology.logo ? (
-                  <img
-                    src={technology.logo}
-                    alt=""
-                    loading="lazy"
-                  />
+                  <img src={technology.logo} alt="" loading="lazy" />
                 ) : (
-                  <span
-                    className="service-tech-monogram"
-                    aria-hidden="true"
-                  >
+                  <span className="tool-monogram" aria-hidden="true">
                     {technology.name.charAt(0)}
                   </span>
                 )}
-
-                <span>{technology.name}</span>
-              </div>
+                {technology.name}
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </div>
 
-      <p className="service-stack-disclaimer">
-        Technology choices vary depending on project
-        requirements, integrations and scalability needs.
-        Prices are in Malaysian Ringgit (RM). Development
-        prices are starting rates and depend on scope;
-        coaching prices are fixed per package.
-      </p>
+      <div className="frame">
+        <p className="fine-print">
+          {t({
+            en: "Prices are in Malaysian Ringgit (RM). Development prices are starting rates and depend on scope; coaching prices are fixed per package.",
+            ms: "Harga dalam Ringgit Malaysia (RM). Harga pembangunan ialah harga permulaan dan bergantung pada skop; harga bimbingan adalah tetap bagi setiap pakej.",
+          })}
+        </p>
+      </div>
     </section>
   );
 }
